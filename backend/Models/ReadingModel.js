@@ -50,6 +50,7 @@ const findAll = async (userId, limit, offset) => {
   return rows;
 };
 
+
 const countAll = async (userId) => {
   const { rows } = await pool.query(
     "SELECT COUNT(*)::int AS count FROM readings WHERE user_id = $1",
@@ -58,7 +59,7 @@ const countAll = async (userId) => {
   return rows[0].count;
 };
 
-// scoped by user_id so nobody can touch another user's reading
+// scoped by user_id so nobody can touch another user's readingggg
 const update = async (id, userId, { readingDate, slot, value }) => {
   const { rows } = await pool.query(
     `UPDATE readings
@@ -78,7 +79,6 @@ const remove = async (id, userId) => {
   return rowCount > 0;
 };
 
-// highest, lowest, average (1 decimal) and count for a date range
 
 module.exports = {
   countByDate,
@@ -89,3 +89,4 @@ module.exports = {
   update,
   remove,
 };
+
