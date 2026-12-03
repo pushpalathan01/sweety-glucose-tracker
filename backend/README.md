@@ -1,1 +1,0 @@
-# sweety-glucose-tracker
