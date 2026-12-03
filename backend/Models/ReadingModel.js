@@ -50,7 +50,6 @@ const findAll = async (userId, limit, offset) => {
   return rows;
 };
 
-
 const countAll = async (userId) => {
   const { rows } = await pool.query(
     "SELECT COUNT(*)::int AS count FROM readings WHERE user_id = $1",
